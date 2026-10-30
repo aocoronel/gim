@@ -280,5 +280,5 @@ close :: proc() -> (ok: bool) {
 		}
 	}
 
-	return ok
+	return true
 }

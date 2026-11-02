@@ -182,7 +182,7 @@ get_cmd :: proc(command: string) -> #type proc() -> bool {
     // odinfmt: disable
 	case "addremove":     return addremove
 	case "bundle":        return bundle
-    case "bulk":          return bulk
+	case "bulk":          return bulk
 	case "clean":         return clean
 	case "close":         return close
 	case "commit":        return commit

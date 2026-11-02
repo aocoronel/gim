@@ -154,13 +154,13 @@ bulk :: proc() -> bool {
 }
 
 addremove :: proc() -> bool {
-	return sh({"git", "add", "--all", "--dry-run" if opt.dry_run else ""})
+	return sh({"git", "add", "--all", "--dry-run" if opt.dry_run else "--no-dry-run"})
 }
 
 commit :: proc() -> bool {
 	sh({"git", "pull"}) or_return
 
-	sh({"git", "add", "-u", "--dry-run" if opt.dry_run else ""}) or_return
+	sh({"git", "add", "-u", "--dry-run" if opt.dry_run else "--no-dry-run"}) or_return
 
 	splitten_cmd := opt.args[:]
 
@@ -185,7 +185,7 @@ news :: proc() -> bool {
 
 clean :: proc() -> bool {
 	sh({"git", "reset", "--hard"}) or_return
-	return sh({"git", "clean", "-fdx", "-n" if opt.dry_run else ""})
+	return sh({"git", "clean", "-fdx", "-n" if opt.dry_run else "--no-dry-run"})
 }
 
 update :: proc() -> (ok: bool) {

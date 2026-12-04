@@ -4,7 +4,7 @@ import "core:fmt"
 import "core:log"
 import "core:os"
 import "core:strings"
-import "shared:odd/pipe"
+import pipe "shared:odd/os"
 
 Pipe :: pipe.Pipe
 sh :: pipe.run_command

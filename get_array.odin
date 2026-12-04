@@ -78,7 +78,7 @@ get_greedy_array :: proc(ptr: rawptr, id: typeid) -> bool {
 
 	ti := flags.type_base(id)
 	#partial switch v in ti.variant {
-	case runtime.Type_Info_Dynamic_Array:
+	case ^runtime.Type_Info_Dynamic_Array:
 		data: []byte
 		if ptr != nil {
 			ok: bool
@@ -89,7 +89,7 @@ get_greedy_array :: proc(ptr: rawptr, id: typeid) -> bool {
 			}
 		}
 		array = {data, v.elem, nil, args_count, v.elem_size}
-	case runtime.Type_Info_Fixed_Capacity_Dynamic_Array:
+	case ^runtime.Type_Info_Fixed_Capacity_Dynamic_Array:
 		flags.too_many_args(v.capacity, args_count) or_return
 		data: []byte
 		if ptr != nil {
